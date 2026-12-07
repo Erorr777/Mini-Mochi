@@ -1,1 +1,118 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <title>Mini Mochi | Wi-Fi Setup</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-icon">●</span>
+        <span>MINI MOCHI</span>
+      </a>
+      <span class="secure-label">SECURE SETUP</span>
+    </header>
+
+    <section class="hero">
+      <div class="mascot" aria-hidden="true">
+        <div class="eye"></div>
+        <div class="eye"></div>
+        <div class="mouth"></div>
+      </div>
+      <p class="eyebrow">WELCOME HOME</p>
+      <h1>Let's connect<br>your <span>Mochi.</span></h1>
+      <p class="subtitle">
+        Connect your Mini Mochi to your home Wi-Fi
+        and bring your little companion online.
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">STEP 01</p>
+          <h2>Connect your device</h2>
+        </div>
+        <span id="deviceBadge" class="badge">NOT CONNECTED</span>
+      </div>
+
+      <button id="connectBtn" class="primary-btn">
+        <span>⌁</span> Connect to Mini Mochi
+      </button>
+
+      <p id="connectionStatus" class="status" aria-live="polite">
+        Make sure your device is powered on.
+      </p>
+
+      <div id="deviceInfo" class="device-info hidden">
+        <span class="online-dot"></span>
+        <span>Mini Mochi connected</span>
+      </div>
+    </section>
+
+    <section id="wifiPanel" class="panel hidden">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">STEP 02</p>
+          <h2>Home Wi-Fi</h2>
+        </div>
+        <span class="badge">NETWORK</span>
+      </div>
+
+      <form id="wifiForm">
+        <label for="ssid">Wi-Fi network name (SSID)</label>
+        <input id="ssid" name="ssid" type="text"
+          placeholder="Enter your Wi-Fi name"
+          maxlength="32" autocomplete="off" required>
+
+        <label for="password">Wi-Fi password</label>
+        <div class="password-wrap">
+          <input id="password" name="password" type="password"
+            placeholder="Enter your Wi-Fi password"
+            maxlength="63" autocomplete="off">
+          <button id="togglePassword" type="button"
+            class="show-password">SHOW</button>
+        </div>
+
+        <label for="pop">Device security code (PoP)</label>
+        <input id="pop" name="pop" type="password"
+          placeholder="Enter the code shown on Mochi"
+          autocomplete="off" required>
+
+        <button id="sendBtn" class="primary-btn" type="submit" disabled>
+          Connect to Wi-Fi
+        </button>
+      </form>
+
+      <p id="wifiStatus" class="status" aria-live="polite">
+        Connect your device first.
+      </p>
+    </section>
+
+    <section id="successPanel" class="panel success-panel hidden">
+      <div class="success-icon">✓</div>
+      <p class="eyebrow">YOU'RE ALL SET</p>
+      <h2>Mochi is online!</h2>
+      <p>Your companion has joined your home network.</p>
+      <p class="ip-address" id="deviceIp">IP: Waiting...</p>
+      <a id="dashboardLink" class="primary-btn disabled-link"
+         href="#" target="_blank" rel="noopener">
+        Open Mini Mochi Dashboard
+      </a>
+    </section>
+
+    <footer>
+      <p>Made with care for your little companion.</p>
+      <p>MINI MOCHI · WI-FI SETUP</p>
+    </footer>
+  </main>
+
+  <script type="module" src="./client.js"></script>
+</body>
+</html>
